@@ -1,13 +1,15 @@
 import { Component, inject, OnInit } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import Chart from "chart.js/auto";
+import { PageHeaderComponent } from "src/app/components/macro/page-header/page-header.component";
 import { CountryService } from "src/app/services/country.service";
 
 @Component({
     selector: "app-country",
-    standalone: true,
     templateUrl: "./country.component.html",
     styleUrls: ["./country.component.scss"],
+    standalone: true,
+    imports: [PageHeaderComponent],
 })
 export class CountryComponent implements OnInit {
     private route = inject(ActivatedRoute);
