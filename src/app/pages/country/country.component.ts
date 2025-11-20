@@ -1,7 +1,10 @@
 import { Component, inject, OnInit } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import Chart from "chart.js/auto";
+import { LeftDownTopDownResponsiveComponent } from "src/app/components/layouts/leftright-topdown-responsive/leftright-topdown-responsive.component";
 import { PageHeaderComponent } from "src/app/components/macro/page-header/page-header.component";
+import { TextAndNumberComponent } from "src/app/components/micro/text-and-number/text-and-number.component";
+import { TextWithBgComponent } from "src/app/components/micro/text-with-bg/text-with-bg.component";
 import { CountryService } from "src/app/services/country.service";
 
 @Component({
@@ -9,7 +12,12 @@ import { CountryService } from "src/app/services/country.service";
     templateUrl: "./country.component.html",
     styleUrls: ["./country.component.scss"],
     standalone: true,
-    imports: [PageHeaderComponent],
+    imports: [
+        PageHeaderComponent,
+        TextAndNumberComponent,
+        TextWithBgComponent,
+        LeftDownTopDownResponsiveComponent,
+    ],
 })
 export class CountryComponent implements OnInit {
     private route = inject(ActivatedRoute);
