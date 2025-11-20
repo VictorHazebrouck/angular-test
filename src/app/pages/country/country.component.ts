@@ -5,6 +5,7 @@ import { CountryService } from "src/app/services/country.service";
 
 @Component({
     selector: "app-country",
+    standalone: true,
     templateUrl: "./country.component.html",
     styleUrls: ["./country.component.scss"],
 })

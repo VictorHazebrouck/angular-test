@@ -2,12 +2,15 @@ import { HttpErrorResponse } from "@angular/common/http";
 import { Component, inject, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
 import Chart from "chart.js/auto";
+import { TextWithBgComponent } from "src/app/components/micro/text-with-bg/text-with-bg.component";
 import { CountryService } from "src/app/services/country.service";
 
 @Component({
     selector: "app-home",
     templateUrl: "./home.component.html",
     styleUrls: ["./home.component.scss"],
+    standalone: true,
+    imports: [TextWithBgComponent],
 })
 export class HomeComponent implements OnInit {
     private countryService = inject(CountryService);
