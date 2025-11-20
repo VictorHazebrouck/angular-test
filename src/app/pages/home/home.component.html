@@ -1,18 +1,13 @@
 <app-page-header />
 <div>
     <div>
-        <div class="center">
-            <div>{{ titlePage }}</div>
-        </div>
+        <app-text-with-bg [text]="titlePage" />
         <div class="split">
-            <div>
-                <p>Number of countries</p>
-                <p>{{ totalCountries }}</p>
-            </div>
-            <div>
-                <p>Number of JOs</p>
-                <p>{{ totalJOs }}</p>
-            </div>
+            <app-text-and-number
+                text="Number of countries"
+                [number]="totalCountries"
+            />
+            <app-text-and-number text="Number of JOs" [number]="totalJOs" />
         </div>
     </div>
     <canvas id="DashboardPieChart">{{ pieChart }}</canvas>
