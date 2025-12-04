@@ -1,15 +1,15 @@
-<app-page-header />
-<div>
-    <div>
-        <app-text-with-bg [text]="titlePage" />
+<div class="container">
+    <app-page-header />
 
-        <app-leftright-topdown-responsive>
-            <app-text-and-number
-                text="Number of countries"
-                [number]="totalCountries"
-            />
-            <app-text-and-number text="Number of JOs" [number]="totalJOs" />
-        </app-leftright-topdown-responsive>
-    </div>
+    <app-text-with-bg [text]="titlePage" />
+
+    <app-leftright-topdown-responsive>
+        <app-text-and-number
+            text="Number of countries"
+            [number]="totalCountries"
+        />
+        <app-text-and-number text="Number of JOs" [number]="totalJOs" />
+    </app-leftright-topdown-responsive>
+
     <app-chart-round [countries]="countries" />
 </div>

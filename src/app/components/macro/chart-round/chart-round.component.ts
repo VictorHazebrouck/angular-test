@@ -55,7 +55,7 @@ export class ChartRoundComponent implements OnChanges {
                 ],
             },
             options: {
-                aspectRatio: 2.5,
+                aspectRatio: 1.25,
                 onClick: (e) => {
                     if (!e.native) {
                         return;
