@@ -1,8 +1,7 @@
-import { Component, inject, Input, OnInit } from "@angular/core";
+import { Component, inject, Input, OnChanges } from "@angular/core";
 import { Router } from "@angular/router";
 import Chart from "chart.js/auto";
 import { Country } from "src/app/models/country.model";
-import { CountryService } from "src/app/services/country.service";
 
 @Component({
     selector: "app-chart-round",
@@ -10,36 +9,31 @@ import { CountryService } from "src/app/services/country.service";
     styleUrls: ["./chart-round.component.scss"],
     standalone: true,
 })
-export class ChartRoundComponent implements OnInit {
-    private countryService = inject(CountryService);
+export class ChartRoundComponent implements OnChanges {
     private router = inject(Router);
+
+    @Input() countries: Country[] = [];
 
     public pieChart!: Chart<"pie", number[], string>;
     public error!: string;
 
-    ngOnInit() {
-        // Mode Input
-        this.countryService.getCountries().subscribe({
-            next: (countries) => {
-                if (!countries || countries.length === 0) {
-                    return;
-                }
-
-                const sumOfAllMedalsYears = countries.map((c) =>
-                    c.participations
-                        .map((e) => e.medalsCount)
-                        .reduce((acc, i) => acc + i, 0)
-                );
-                this.buildPieChart(countries, sumOfAllMedalsYears);
-            },
-            error: (error) => {
-                this.error = error.message;
-            },
-        });
+    ngOnChanges() {
+        if (!this.countries.length) {
+            return;
+        }
+        const sumOfAllMedalsYears = this.countries.map((c) =>
+            c.participations
+                .map((e) => e.medalsCount)
+                .reduce((acc, i) => acc + i, 0)
+        );
+        this.buildPieChart(this.countries, sumOfAllMedalsYears);
     }
 
     // to component
     buildPieChart(countries: Country[], sumOfAllMedalsYears: number[]) {
+        if (this.pieChart) {
+            this.pieChart.destroy();
+        }
         const pieChart = new Chart("DashboardPieChart", {
             type: "pie",
             data: {

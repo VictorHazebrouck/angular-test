@@ -6,6 +6,7 @@ import { ChartLinesComponent } from "src/app/components/macro/chart-lines/chart-
 import { PageHeaderComponent } from "src/app/components/macro/page-header/page-header.component";
 import { TextAndNumberComponent } from "src/app/components/micro/text-and-number/text-and-number.component";
 import { TextWithBgComponent } from "src/app/components/micro/text-with-bg/text-with-bg.component";
+import { Country } from "src/app/models/country.model";
 import { CountryService } from "src/app/services/country.service";
 
 @Component({
@@ -33,6 +34,7 @@ export class CountryComponent implements OnInit {
     public totalAthletes = 0;
     public error!: string;
     public countryId = "";
+    public selectedCountry?: Country;
 
     ngOnInit() {
         this.route.paramMap.subscribe((param) => {
@@ -45,6 +47,7 @@ export class CountryComponent implements OnInit {
                     return;
                 }
 
+                this.selectedCountry = selectedCountry;
                 this.titlePage = selectedCountry.country;
                 const participations = selectedCountry?.participations.map(
                     (i) => i

@@ -1,6 +1,6 @@
-import { Component, inject, Input, OnInit } from "@angular/core";
-import { ActivatedRoute } from "@angular/router";
+import { Component, inject, Input, OnChanges } from "@angular/core";
 import Chart from "chart.js/auto";
+import { Country } from "src/app/models/country.model";
 import { CountryService } from "src/app/services/country.service";
 
 @Component({
@@ -9,40 +9,24 @@ import { CountryService } from "src/app/services/country.service";
     styleUrls: ["./chart-lines.component.scss"],
     standalone: true,
 })
-export class ChartLinesComponent implements OnInit {
-    private route = inject(ActivatedRoute);
+export class ChartLinesComponent implements OnChanges {
     private countryService = inject(CountryService);
 
-    @Input() countryId = "";
+    @Input() country?: Country;
+
     public lineChart!: Chart<"line", string[], number>;
     public error!: string;
 
-    ngOnInit() {
-        // let countryId: string | null = null;
+    ngOnChanges() {
+        if (!this.country) {
+            return;
+        }
+        const years = this.country.participations.map((i) => i.year) ?? [];
+        const medals = this.country.participations.map((i) =>
+            i.medalsCount.toString()
+        );
 
-        // this.route.paramMap.subscribe((param) => {
-        //     countryId = param.get("countryName");
-        // });
-
-        this.countryService.getCountryById(this.countryId || "").subscribe({
-            next: (selectedCountry) => {
-                if (!selectedCountry) {
-                    return;
-                }
-
-                const years =
-                    selectedCountry?.participations.map((i) => i.year) ?? [];
-                const medals =
-                    selectedCountry?.participations.map((i) =>
-                        i.medalsCount.toString()
-                    ) ?? [];
-
-                this.buildChart(years, medals);
-            },
-            error: (error) => {
-                this.error = error.message;
-            },
-        });
+        this.buildChart(years, medals);
     }
 
     buildChart(years: number[], medals: string[]) {

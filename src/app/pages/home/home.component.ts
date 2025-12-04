@@ -4,6 +4,7 @@ import { ChartRoundComponent } from "src/app/components/macro/chart-round/chart-
 import { PageHeaderComponent } from "src/app/components/macro/page-header/page-header.component";
 import { TextAndNumberComponent } from "src/app/components/micro/text-and-number/text-and-number.component";
 import { TextWithBgComponent } from "src/app/components/micro/text-with-bg/text-with-bg.component";
+import { Country } from "src/app/models/country.model";
 import { CountryService } from "src/app/services/country.service";
 
 @Component({
@@ -25,6 +26,7 @@ export class HomeComponent implements OnInit {
     public titlePage = "Medals per Country";
     public totalCountries = 0;
     public totalJOs = 0;
+    public countries: Country[] = [];
     public error!: string;
 
     ngOnInit() {
@@ -33,7 +35,7 @@ export class HomeComponent implements OnInit {
                 if (!data || data.length === 0) {
                     return;
                 }
-
+                this.countries = data;
                 this.totalJOs = Array.from(
                     new Set(
                         data
