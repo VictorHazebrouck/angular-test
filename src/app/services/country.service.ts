@@ -14,11 +14,20 @@ export class CountryService {
         return this.http.get<Country[]>(this.apiUrl);
     }
 
+    // passer en mode id
     getCountryByName(name: string): Observable<Country | undefined> {
         return this.http
             .get<Country[]>(this.apiUrl)
             .pipe(
                 map((countries) => countries.find((c) => c.country === name))
+            );
+    }
+
+    getCountryById(id: string): Observable<Country | undefined> {
+        return this.http
+            .get<Country[]>(this.apiUrl)
+            .pipe(
+                map((countries) => countries.find((c) => c.id === Number(id)))
             );
     }
 }

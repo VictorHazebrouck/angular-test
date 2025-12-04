@@ -2,6 +2,7 @@
 <div>
     <div>
         <app-text-with-bg [text]="titlePage" />
+
         <app-leftright-topdown-responsive>
             <app-text-and-number
                 text="Number of countries"
@@ -10,5 +11,5 @@
             <app-text-and-number text="Number of JOs" [number]="totalJOs" />
         </app-leftright-topdown-responsive>
     </div>
-    <canvas id="DashboardPieChart">{{ pieChart }}</canvas>
+    <app-chart-round />
 </div>
