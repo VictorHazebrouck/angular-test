@@ -1,29 +1,24 @@
-<app-page-header />
-<div>
-    <div>
-        <app-text-with-bg [text]="titlePage" />
-        <app-leftright-topdown-responsive>
-            <app-text-and-number
-                text="Number of entries"
-                [number]="totalEntries"
-            />
-            <app-text-and-number
-                text="Total Number of medals"
-                [number]="totalMedals"
-            />
-            <app-text-and-number
-                text="Total Number of athletes"
-                [number]="totalAthletes"
-            />
-        </app-leftright-topdown-responsive>
-    </div>
-    <div class="chart-container wrapper-container">
-        <div class="container">
-            <app-chart-lines [country]="selectedCountry" />
-            <h2>Date</h2>
-        </div>
-    </div>
+<div class="container">
+    <app-page-header />
+
+    <app-text-with-bg [text]="titlePage" />
+
+    <app-leftright-topdown-responsive>
+        <app-text-and-number text="Number of entries" [number]="totalEntries" />
+        <app-text-and-number
+            text="Total Number of medals"
+            [number]="totalMedals"
+        />
+        <app-text-and-number
+            text="Total Number of athletes"
+            [number]="totalAthletes"
+        />
+    </app-leftright-topdown-responsive>
+
+    <app-chart-lines [country]="selectedCountry" />
+    <h2>Date</h2>
+
     <div class="center">
-        <a routerLink="">Go back</a>
+        <a routerLink="/">Go back</a>
     </div>
 </div>

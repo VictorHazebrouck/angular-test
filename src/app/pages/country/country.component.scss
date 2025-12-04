@@ -1,19 +1,14 @@
-
-.wrapper-container {
-    display: flex;
-    justify-content: center;
-}
-
 .container {
-    width: 50%;
-    h2{
-        text-align: center;
-        color: gray;
-    }
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-@media screen and (max-width: 1000px) {
-    .container {
-        width: 100%;
-    }
+h2 {
+    margin-inline: auto;
+    color: darkgray;
+}
+
+a {
+    cursor: pointer;
 }

@@ -1,5 +1,5 @@
 import { Component, inject, OnInit } from "@angular/core";
-import { ActivatedRoute, Router } from "@angular/router";
+import { ActivatedRoute, Router, RouterModule } from "@angular/router";
 import Chart from "chart.js/auto";
 import { LeftDownTopDownResponsiveComponent } from "src/app/components/layouts/leftright-topdown-responsive/leftright-topdown-responsive.component";
 import { ChartLinesComponent } from "src/app/components/macro/chart-lines/chart-lines.component";
@@ -15,6 +15,7 @@ import { CountryService } from "src/app/services/country.service";
     styleUrls: ["./country.component.scss"],
     standalone: true,
     imports: [
+        RouterModule,
         PageHeaderComponent,
         TextAndNumberComponent,
         TextWithBgComponent,
