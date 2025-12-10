@@ -1,8 +1,8 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { CountryComponent } from './country.component';
+import { CountryComponent } from "./country.component";
 
-describe('DetailComponent', () => {
+describe("DetailComponent", () => {
   let component: CountryComponent;
   let fixture: ComponentFixture<CountryComponent>;
 
@@ -16,7 +16,7 @@ describe('DetailComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

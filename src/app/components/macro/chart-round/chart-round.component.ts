@@ -1,12 +1,12 @@
-import { Component, inject, Input, OnChanges } from '@angular/core';
-import { Router } from '@angular/router';
-import Chart from 'chart.js/auto';
-import { Country } from 'src/app/models/country.model';
+import { Component, inject, Input, OnChanges } from "@angular/core";
+import { Router } from "@angular/router";
+import Chart from "chart.js/auto";
+import { Country } from "src/app/models/country.model";
 
 @Component({
-  selector: 'app-chart-round',
-  templateUrl: './chart-round.component.html',
-  styleUrls: ['./chart-round.component.scss'],
+  selector: "app-chart-round",
+  templateUrl: "./chart-round.component.html",
+  styleUrls: ["./chart-round.component.scss"],
   standalone: true,
 })
 export class ChartRoundComponent implements OnChanges {
@@ -14,7 +14,7 @@ export class ChartRoundComponent implements OnChanges {
 
   @Input() countries: Country[] = [];
 
-  public pieChart!: Chart<'pie', number[], string>;
+  public pieChart!: Chart<"pie", number[], string>;
   public error!: string;
 
   ngOnChanges() {
@@ -32,22 +32,15 @@ export class ChartRoundComponent implements OnChanges {
     if (this.pieChart) {
       this.pieChart.destroy();
     }
-    const pieChart = new Chart('DashboardPieChart', {
-      type: 'pie',
+    const pieChart = new Chart("DashboardPieChart", {
+      type: "pie",
       data: {
         labels: countries.map((e) => e.country),
         datasets: [
           {
-            label: 'Medals',
+            label: "Medals",
             data: sumOfAllMedalsYears,
-            backgroundColor: [
-              '#0b868f',
-              '#adc3de',
-              '#7a3c53',
-              '#8f6263',
-              'orange',
-              '#94819d',
-            ],
+            backgroundColor: ["#0b868f", "#adc3de", "#7a3c53", "#8f6263", "orange", "#94819d"],
             hoverOffset: 4,
           },
         ],
@@ -60,7 +53,7 @@ export class ChartRoundComponent implements OnChanges {
           }
           const points = pieChart.getElementsAtEventForMode(
             e.native,
-            'point',
+            "point",
             { intersect: true },
             true,
           );
@@ -69,10 +62,10 @@ export class ChartRoundComponent implements OnChanges {
           }
 
           const firstPoint = points[0];
-          const countryName = pieChart.data.labels?.[firstPoint.index] ?? '';
+          const countryName = pieChart.data.labels?.[firstPoint.index] ?? "";
           const id = countries.find((e) => e.country === countryName)?.id;
 
-          this.router.navigate(['country', id]);
+          this.router.navigate(["country", id]);
         },
       },
     });

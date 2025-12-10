@@ -1,16 +1,16 @@
-import { enableProdMode } from '@angular/core';
-import { environment } from './environments/environment';
+import { enableProdMode } from "@angular/core";
+import { environment } from "./environments/environment";
 
 if (environment.production) {
   enableProdMode();
 }
 
-import { bootstrapApplication } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
+import { bootstrapApplication } from "@angular/platform-browser";
+import { provideRouter } from "@angular/router";
+import { provideHttpClient } from "@angular/common/http";
 
-import { AppComponent } from './app/app.component';
-import { routes } from './app/app-routing.module';
+import { AppComponent } from "./app/app.component";
+import { routes } from "./app/app-routing.module";
 
 bootstrapApplication(AppComponent, {
   providers: [provideRouter(routes), provideHttpClient()],

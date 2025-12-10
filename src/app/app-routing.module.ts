@@ -1,24 +1,24 @@
-import { Routes } from '@angular/router';
-import { HomeComponent } from './pages/home/home.component';
-import { NotFoundComponent } from './pages/not-found/not-found.component';
-import { CountryComponent } from './pages/country/country.component';
+import { Routes } from "@angular/router";
+import { HomeComponent } from "./pages/home/home.component";
+import { NotFoundComponent } from "./pages/not-found/not-found.component";
+import { CountryComponent } from "./pages/country/country.component";
 
 export const routes: Routes = [
   {
-    path: '',
+    path: "",
     component: HomeComponent,
   },
   {
-    path: 'country/:countryName',
+    path: "country/:countryName",
     component: CountryComponent,
   },
 
   {
-    path: 'not-found',
+    path: "not-found",
     component: NotFoundComponent,
   },
   {
-    path: '**',
+    path: "**",
     component: NotFoundComponent,
   },
 ];
