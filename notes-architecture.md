@@ -16,6 +16,6 @@ src/app/
   ├──── country/...
   ├── services/
   ├──── country.service.ts
-  ├── models/ 
+  ├── models/
   ├──── country.model.ts
 ```

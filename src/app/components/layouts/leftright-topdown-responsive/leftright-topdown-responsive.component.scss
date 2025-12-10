@@ -1,15 +1,15 @@
 .container {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    gap: 20px;
-    margin: 5px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 20px;
+  margin: 5px;
 }
 
 @media (max-width: 768px) {
-    .container {
-        flex-direction: column;
-        align-items: center; // optional: center child items vertically
-        gap: 5px;
-    }
+  .container {
+    flex-direction: column;
+    align-items: center; // optional: center child items vertically
+    gap: 5px;
+  }
 }
