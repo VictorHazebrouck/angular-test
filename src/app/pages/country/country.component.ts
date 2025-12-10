@@ -49,7 +49,7 @@ export class CountryComponent implements OnInit {
       .subscribe({
         next: (selectedCountry) => {
           if (!selectedCountry) {
-            // this.router.;
+            this.router.navigate(["/error"]);
             return;
           }
 
